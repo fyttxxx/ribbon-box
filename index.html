@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专属时光盒子 ✨</title>
+  <link rel="stylesheet" href="styles.css?v=7d3e3fb699" />
+</head>
+<body>
+  <section id="lock-screen" class="lock-screen" hidden aria-label="输入暗号解锁礼物">
+    <div class="lock-card">
+      <div class="sticker-row lock-stickers">
+        <img class="character-sticker sticker-kitty" src="stickers/kitty.png" alt="Hello Kitty" />
+        <img class="character-sticker sticker-melody" src="stickers/melody.png" alt="美乐蒂" />
+        <img class="character-sticker sticker-stellalou" src="stickers/stellalou.png" alt="星黛露" />
+      </div>
+      <p class="date-ribbon"><span>🎀 专属加密小盒子</span></p>
+      <h1 id="lock-title" class="lock-title">开启专属时光盒</h1>
+      <p id="lock-subtitle" class="lock-subtitle">输入只有我们知道的暗号开启惊喜 🎀</p>
+      <form id="lock-form" class="lock-form">
+        <input
+          id="lock-input"
+          class="lock-input"
+          type="password"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="请输入解锁暗号"
+          aria-label="解锁暗号"
+          required
+        />
+        <button id="lock-submit" class="btn-primary lock-submit" type="submit">🔓 开启今日份甜蜜</button>
+      </form>
+      <p id="lock-hint" class="lock-hint">提示：只有我们知道的 4 位暗号</p>
+      <p id="lock-error" class="lock-error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="browser-tip" role="note" id="browser-tip">
+    <span>🔓 正在准备惊喜页面…</span>
+  </div>
+
+  <header class="hero section-shell">
+    <div class="sticker-row">
+      <img class="character-sticker sticker-kitty" src="stickers/kitty.png" alt="Hello Kitty" />
+      <img class="character-sticker sticker-melody" src="stickers/melody.png" alt="美乐蒂" />
+      <img class="character-sticker sticker-stellalou" src="stickers/stellalou.png" alt="星黛露" />
+    </div>
+
+    <div class="date-ribbon">
+      <span id="date-left">专属手账</span>
+      <span class="dot" aria-hidden="true">✦</span>
+      <span id="date-right">专属惊喜</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span id="hero-title-text">专属礼物</span>
+      <button id="nickname-chip" class="nickname-chip" type="button" title="点击切换专属爱称">
+        <span class="chip-heart" aria-hidden="true">♥</span>
+        <span id="nickname-text">惊喜</span>
+      </button>
+    </h1>
+    <p id="hero-subtitle" class="hero-subtitle">输入专属暗号后查看完整内容</p>
+
+    <!-- 庆祝开场信封 -->
+    <section class="envelope-stage" aria-label="庆祝开场信封">
+      <div id="envelope-card" class="envelope-card">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="envelope-body">
+          <p id="envelope-to" class="envelope-to">To：专属小寿星</p>
+          <p id="envelope-hint" class="envelope-hint">输入暗号解锁祝福信件</p>
+          <button id="envelope-btn" class="btn-primary" type="button" aria-expanded="false" aria-controls="letter-panel">
+            <span class="wax-bow" aria-hidden="true">🎀</span>
+            拆开庆祝信封
+          </button>
+        </div>
+      </div>
+
+      <article id="letter-panel" class="letter-panel" aria-live="polite">
+        <div class="washi-tape tape-pink" aria-hidden="true"></div>
+        <div class="washi-tape tape-lavender" aria-hidden="true"></div>
+        <p class="letter-eyebrow" id="letter-eyebrow">专属手账 · 专属惊喜</p>
+        <h2 class="letter-heading" id="letter-heading">专属信件</h2>
+        <div id="letter-paragraphs" class="letter-paragraphs">
+          <p>解锁后展开。</p>
+          <p></p>
+          <p></p>
+        </div>
+        <p class="letter-sign" id="letter-sign"></p>
+      </article>
+      <noscript>
+        <p class="noscript-tip">当前浏览器未启用脚本，信件与照片已为你直接展开浏览。</p>
+      </noscript>
+    </section>
+  </header>
+
+  <main>
+    <!-- 周杰伦 × 许嵩 · 浪漫歌词点歌台 -->
+    <section class="section-shell music-section" aria-labelledby="music-heading">
+      <div class="section-header">
+        <span class="section-pill pill-lavender">★ 周杰伦 × 许嵩 · 歌词彩蛋点歌台</span>
+        <h2 id="music-heading">把循环在耳机里的温柔，写成给你的情书</h2>
+        <p class="section-desc">点一点唱片或切换歌单，抽一张只属于惊喜的歌词心动纸条～</p>
+      </div>
+
+      <div class="turntable-stage">
+        <div class="vinyl-pair">
+          <button id="vinyl-jay" class="vinyl-card" type="button" data-artist="jay" aria-label="播放周杰伦歌词彩蛋">
+            <span class="vinyl-disc disc-jay">
+              <span class="vinyl-label">周杰伦<small>告白·晴天</small></span>
+            </span>
+            <span class="vinyl-name">Jay Chou · 心动歌单</span>
+          </button>
+
+          <button id="vinyl-vae" class="vinyl-card" type="button" data-artist="vae" aria-label="播放许嵩歌词彩蛋">
+            <span class="vinyl-disc disc-vae">
+              <span class="vinyl-label">许嵩<small>有何不可</small></span>
+            </span>
+            <span class="vinyl-name">Vae Xu · 温柔歌单</span>
+          </button>
+        </div>
+
+        <div class="lyric-deck">
+          <div id="artist-tabs" class="filter-tabs" role="tablist" aria-label="筛选歌手歌词">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">全部彩蛋</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="jay">只看周杰伦</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="vae">只看许嵩</button>
+          </div>
+
+          <div id="lyric-card" class="lyric-paper" aria-live="polite">
+            <div class="lyric-meta">
+              <span id="lyric-artist-badge" class="lyric-badge">周杰伦</span>
+              <span id="lyric-song" class="lyric-song">加载中…</span>
+            </div>
+            <blockquote id="lyric-quote" class="lyric-quote">解锁后点歌播放。</blockquote>
+            <p id="lyric-note" class="lyric-note"></p>
+          </div>
+
+          <div class="lyric-controls">
+            <button id="lyric-prev" class="btn-secondary" type="button">上一句</button>
+            <button id="lyric-random" class="btn-primary" type="button">🎲 抽一张歌词盲盒</button>
+            <button id="lyric-next" class="btn-secondary" type="button">下一句</button>
+          </div>
+
+          <div id="bgm-bar" class="bgm-bar" hidden>
+            <div class="bgm-actions">
+              <button id="bgm-prev" class="btn-secondary bgm-step" type="button" aria-label="上一首背景音乐" title="上一首">⏮ 上一首</button>
+              <button id="bgm-toggle" class="btn-secondary bgm-toggle" type="button" aria-pressed="false">🎵 播放背景音乐</button>
+              <button id="bgm-next" class="btn-secondary bgm-step" type="button" aria-label="下一首背景音乐" title="下一首">下一首 ⏭</button>
+              <button id="lyric-replay" class="btn-secondary bgm-toggle" type="button">🎤 唱这一句</button>
+            </div>
+            <div class="bgm-switcher-row">
+              <label class="bgm-select-label" for="bgm-select">🎶 切换音乐：</label>
+              <select id="bgm-select" class="bgm-select" aria-label="选择背景音乐"></select>
+            </div>
+            <div class="bgm-progress-row">
+              <span id="bgm-current" class="bgm-time">00:00</span>
+              <input id="bgm-seek" class="bgm-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="音乐播放进度" />
+              <span id="bgm-duration" class="bgm-time">00:00</span>
+            </div>
+            <span id="bgm-status" class="bgm-status">点开解锁后可听歌</span>
+          </div>
+          <audio id="bgm-audio" loop preload="auto"></audio>
+          <audio id="lyric-audio" preload="auto"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- 33 张时光拍立得照片墙 -->
+    <section class="section-shell gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-header">
+        <span class="section-pill pill-pink">🎀 时光手账相册 · 共 33 张心动</span>
+        <h2 id="gallery-heading">输入暗号解锁相册</h2>
+        <p class="section-desc">点开任意一张拍立得，可以放大看大图并左右翻页哦</p>
+      </div>
+
+      <div id="gallery-filter" class="filter-tabs gallery-tabs" role="tablist" aria-label="按场景筛选照片">
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tag="all">全部瞬间 (33)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tag="迪士尼时刻">迪士尼时刻</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tag="贴贴日常">贴贴日常</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tag="可爱鬼怪">可爱鬼怪</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 专属回忆小放映室（1 段视频） -->
+    <section class="section-shell video-section" aria-labelledby="video-heading">
+      <div class="section-header">
+        <span class="section-pill pill-kitty">🎬 专属小电影</span>
+        <h2 id="video-heading">会动的小惊喜放映室</h2>
+        <p id="video-caption" class="section-desc">解锁后播放视频</p>
+      </div>
+
+      <div class="retro-tv">
+        <div class="tv-ears" aria-hidden="true">
+          <span class="tv-bow">🎀</span>
+        </div>
+        <div class="tv-screen-frame">
+          <video id="memory-video" class="memory-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="tv-footer-bar" aria-hidden="true">
+          <span class="tv-knob"></span>
+          <span class="tv-label">MEMORY · BOX</span>
+          <span class="tv-knob"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专属 互动许愿庆祝蛋糕 -->
+    <section class="section-shell cake-section" aria-labelledby="cake-heading">
+      <div class="section-header">
+        <span class="section-pill pill-lavender">🎂 专属 许愿仪式</span>
+        <h2 id="cake-heading">专属 专属许愿蛋糕</h2>
+        <p id="cake-subtitle" class="section-desc">解锁后许愿吹蜡烛～</p>
+      </div>
+
+      <div id="cake-stage" class="cake-stage" data-stage="idle">
+        <svg class="cake-svg" viewBox="0 0 360 300" role="img" aria-label="专属 草莓奶油庆祝蛋糕">
+          <!-- 暖光光晕 -->
+          <circle class="cake-glow" cx="180" cy="110" r="95" fill="#FFB703" opacity="0" />
+          <!-- 盘子 -->
+          <ellipse cx="180" cy="264" rx="138" ry="18" fill="#FFEFF4" stroke="#432E36" stroke-width="2.5" />
+          <!-- 底层蛋糕 -->
+          <rect x="74" y="190" width="212" height="66" rx="16" fill="#FFCAD4" stroke="#432E36" stroke-width="2.6" />
+          <path d="M74 205 Q102 222 128 205 Q154 222 180 205 Q206 222 232 205 Q258 222 286 205 L286 196 Q286 190 278 190 L82 190 Q74 190 74 196 Z" fill="#FFFFFF" stroke="#432E36" stroke-width="2" />
+          <!-- 星黛露紫缎带 -->
+          <rect x="74" y="232" width="212" height="12" fill="#C8B6FF" stroke="#432E36" stroke-width="1.8" />
+          <!-- 中层蛋糕 -->
+          <rect x="104" y="132" width="152" height="58" rx="14" fill="#FFF9F5" stroke="#432E36" stroke-width="2.6" />
+          <path d="M104 146 Q128 162 152 146 Q178 162 204 146 Q230 162 256 146 L256 138 Q256 132 248 132 L112 132 Q104 132 104 138 Z" fill="#FF8FAB" stroke="#432E36" stroke-width="2" />
+          <!-- 装饰草莓与 Hello Kitty 蝴蝶结插牌 -->
+          <circle cx="128" cy="186" r="8" fill="#E63963" stroke="#432E36" stroke-width="1.8" />
+          <circle cx="232" cy="186" r="8" fill="#E63963" stroke="#432E36" stroke-width="1.8" />
+          <ellipse cx="171" cy="166" rx="9" ry="6.5" fill="#E63963" stroke="#432E36" stroke-width="1.8" />
+          <ellipse cx="189" cy="166" rx="9" ry="6.5" fill="#E63963" stroke="#432E36" stroke-width="1.8" />
+          <circle cx="180" cy="166" r="4.2" fill="#FFB703" stroke="#432E36" stroke-width="1.8" />
+          <!-- 顶层小草莓蛋糕与美乐蒂耳朵插牌 -->
+          <ellipse cx="144" cy="112" rx="7" ry="18" transform="rotate(-14 144 112)" fill="#FF8FAB" stroke="#432E36" stroke-width="2" />
+          <ellipse cx="216" cy="112" rx="7" ry="18" transform="rotate(14 216 112)" fill="#C8B6FF" stroke="#432E36" stroke-width="2" />
+          <!-- 两支蜡烛 12 · 20 -->
+          <rect x="152" y="84" width="12" height="48" rx="4" fill="#FFEFF4" stroke="#432E36" stroke-width="2.2" />
+          <rect x="196" y="84" width="12" height="48" rx="4" fill="#E9DFFE" stroke="#432E36" stroke-width="2.2" />
+          <text x="158" y="114" text-anchor="middle" font-size="9" font-weight="bold" fill="#432E36">★</text>
+          <text x="202" y="114" text-anchor="middle" font-size="9" font-weight="bold" fill="#432E36">★</text>
+          <!-- 烛芯与火焰 -->
+          <line x1="158" y1="84" x2="158" y2="76" stroke="#432E36" stroke-width="2" />
+          <line x1="202" y1="84" x2="202" y2="76" stroke="#432E36" stroke-width="2" />
+          <path class="candle-flame" d="M158 54 C166 64, 166 76, 158 76 C150 76, 150 64, 158 54 Z" fill="#FFB703" stroke="#E63963" stroke-width="1.4" />
+          <path class="candle-flame" d="M202 54 C210 64, 210 76, 202 76 C194 76, 194 64, 202 54 Z" fill="#FFB703" stroke="#E63963" stroke-width="1.4" />
+          <!-- 吹灭轻烟 -->
+          <path class="candle-smoke" d="M158 72 Q152 60 160 50 Q166 40 157 30" fill="none" stroke="#9C848E" stroke-width="2" stroke-linecap="round" />
+          <path class="candle-smoke" d="M202 72 Q196 60 204 50 Q210 40 201 30" fill="none" stroke="#9C848E" stroke-width="2" stroke-linecap="round" />
+        </svg>
+
+        <div class="cake-actions">
+          <button id="btn-light-candles" class="btn-primary" type="button">🕯️ 点亮 专属 蜡烛</button>
+          <button id="btn-blow-candles" class="btn-secondary" type="button" disabled>🌬️ 许好愿啦，吹灭蜡烛</button>
+        </div>
+      </div>
+
+      <div id="wish-modal" class="wish-card" hidden aria-live="polite">
+        <div class="wish-stars" aria-hidden="true">🎀 ✦ 🎂 ✦ 🎀</div>
+        <h3 id="wish-title">庆祝愿望已送达 ✨</h3>
+        <p id="wish-message"></p>
+        <p id="wish-sign" class="letter-sign"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-copy">专属小盒</p>
+    <p id="footer-sign" class="footer-sign"></p>
+  </footer>
+
+  <!-- 漂浮昵称彩蛋与音乐悬浮开关 -->
+  <button id="bgm-fab" class="bgm-fab" type="button" hidden aria-label="播放或暂停背景音乐">🎵 音乐</button>
+  <button id="whisper-btn" class="whisper-fab" type="button" aria-label="点击解锁语音彩蛋">
+    <span aria-hidden="true">💌</span> <span id="whisper-btn-label">语音彩蛋</span>
+  </button>
+  <div id="whisper-toast" class="whisper-toast" role="status" aria-live="polite" hidden></div>
+  <audio id="whisper-audio" preload="auto"></audio>
+
+  <!-- 全屏无障碍照片灯箱 -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭大图">✕</button>
+      <div class="lightbox-media-wrap">
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="上一张">‹</button>
+        <img id="lightbox-img" class="lightbox-img" alt="" />
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="下一张">›</button>
+      </div>
+      <div class="lightbox-info">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 33</span>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>window.__BIRTHDAY_DATA__ = null;</script>
+  <script>window.__PAGES_LOCK__ = {"saltB64": "KuwxgkRaXNK5JuGxaMRMdw==", "iterations": 310000, "buildVersion": "7d3e3fb699", "manifestPath": "assets/manifest.enc?v=7d3e3fb699", "title": "开启专属时光盒", "subtitle": "输入只有我们知道的暗号开启礼物 🎀", "hint": "提示：只有我们知道的 4 位暗号"};</script>
+  <script src="app.js?v=7d3e3fb699"></script>
+</body>
+</html>
